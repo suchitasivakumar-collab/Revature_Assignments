@@ -15,10 +15,11 @@ function division(a, b){
     return a / b;
 }
 function calculator(a, b, Operations){
-    return addition(a,b);
+    let result = Operations(a,b);
+    console.log("result is " + result);
 }
 
-console.log(calculator(10, 10, addition));
-console.log(calculator(2, 10, multiplication));
-console.log(calculator(40, 10, subtraction));
-console.log(calculator(50, 25, division));
+calculator(10, 10, addition);
+calculator(20, 10, subtraction);
+calculator(2, 10, multiplication);
+calculator(20, 10, division);
