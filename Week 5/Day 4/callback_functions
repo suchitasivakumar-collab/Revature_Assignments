@@ -1,27 +1,24 @@
-function addition(a, b) {
-  return a + b;
+function addition(a, b){
+    console.log("addition called");
+    return a + b;
+}
+function subtraction(a, b){
+    console.log("subtraction called");
+    return a - b;
+}
+function multiplication(a, b){
+    console.log("multiplication called");
+    return a * b;
+}
+function division(a, b){
+    console.log("division called");
+    return a / b;
+}
+function calculator(a, b, Operations){
+    return addition(a,b);
 }
 
-function subtraction(a, b) {
-  return a - b;
-}
-
-function multiplication(a, b) {
-  return a * b;
-}
-
-function division(a, b) {
-  if (b === 0) {
-    return "Cannot divide by zero";
-  }
-  return a / b;
-}
-
-function calculate(a, b, operationCallback) {
-  return operationCallback(a, b);
-}
-
-console.log("Addition:", calculate(20, 10, addition));             
-console.log("Subtraction:", calculate(20, 10, subtraction));      
-console.log("Multiplication:", calculate(20, 10, multiplication)); 
-console.log("Division:", calculate(20, 10, division));           
+console.log(calculator(10, 10, addition));
+console.log(calculator(2, 10, multiplication));
+console.log(calculator(40, 10, subtraction));
+console.log(calculator(50, 25, division));
