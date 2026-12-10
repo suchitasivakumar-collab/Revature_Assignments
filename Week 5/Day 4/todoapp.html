@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todoapp</title>
+</head>
+<body style="background: #F5F5DC; color: #5C2A3E;"> 
+    
+    <h1>todo list</h1>
+
+    <ul id="todo-list"></ul>
+    
+    <li>
+        <textarea id="new-task-input" rows="2" cols="50" style="background: #FFFDF9; color: #5C2A3E; border: 2px solid #F4C2C2;"></textarea>
+    </li>
+
+    <br>
+    
+    <button id="add-task-btn" onclick="onAddTaskClicked()" style="background: #F4C2C2; color: #5C2A3E; border: 2px solid #D88C9A;">Add Task</button>
+
+    <p id="message"></p>
+       
+    <script>
+        const maxTaskLength = 25;
+        let tasks = [];
+        const taskListEl = document.getElementById("todo-list");
+        const messageEl = document.getElementById("message");
+
+        function showMessage(text) {
+            messageEl.textContent = text;
+        }
+
+        function isValidTask(textContent) {
+            return textContent.trim().length > 0 && textContent.length <= maxTaskLength;
+        }
+
+        function renderTasks() {
+            taskListEl.innerHTML = "";
+
+            for (let i = 0; i < tasks.length; i++) {
+                const task = tasks[i];
+                const liEl = document.createElement("li");
+                liEl.style.background = "#FADADD";
+                liEl.style.borderColor = "#F4C2C2";
+                liEl.style.borderWidth = "2px";
+                liEl.style.borderStyle = "solid";
+
+                const textEl = document.createElement("p");
+                textEl.textContent = task.text;
+                if (task.completed) {
+                    textEl.style.textDecoration = "line-through";
+                }
+                liEl.appendChild(textEl);
+                
+                const spanEl = document.createElement("span");
+                
+                const complCheckbox = document.createElement("input");
+                complCheckbox.type = "checkbox";
+                complCheckbox.checked = task.completed;
+                complCheckbox.addEventListener("change", () => {
+                    tasks[i].completed = complCheckbox.checked;
+                    renderTasks();
+                    showMessage(complCheckbox.checked ? "Task marked as completed." : "Task marked as incomplete.");
+                });
+                spanEl.appendChild(complCheckbox);
+                
+                const complLabel = document.createElement("label");
+                complLabel.textContent = "Completed ";
+                spanEl.appendChild(complLabel);
+                
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.style.background = "#F4C2C2";
+                deleteBtn.style.color = "#5C2A3E";
+                deleteBtn.addEventListener("click", () => {
+                    tasks.splice(i, 1);
+                    renderTasks();
+                    showMessage("Task deleted.");
+                });
+
+                spanEl.appendChild(deleteBtn);
+                liEl.appendChild(spanEl);
+                taskListEl.appendChild(liEl);
+            }
+        }
+        
+        function onAddTaskClicked() {
+            const newTaskInputEl = document.getElementById("new-task-input");
+            const content = newTaskInputEl.value;
+
+            if (content.trim().length === 0) {
+                showMessage("Task cannot be empty.");
+                return;
+            }
+
+            if (!isValidTask(content)) {
+                showMessage("Invalid task: max length is " + maxTaskLength + " characters.");
+                return;
+            }
+            
+            tasks.push({ text: content, completed: false });
+            renderTasks();
+            newTaskInputEl.value = "";
+            showMessage("Task added.");
+        }
+    </script>
+</body>
+</html>
