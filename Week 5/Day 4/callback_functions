@@ -1,0 +1,27 @@
+function addition(a, b) {
+  return a + b;
+}
+
+function subtraction(a, b) {
+  return a - b;
+}
+
+function multiplication(a, b) {
+  return a * b;
+}
+
+function division(a, b) {
+  if (b === 0) {
+    return "Cannot divide by zero";
+  }
+  return a / b;
+}
+
+function calculate(a, b, operationCallback) {
+  return operationCallback(a, b);
+}
+
+console.log("Addition:", calculate(20, 10, addition));             
+console.log("Subtraction:", calculate(20, 10, subtraction));      
+console.log("Multiplication:", calculate(20, 10, multiplication)); 
+console.log("Division:", calculate(20, 10, division));           
