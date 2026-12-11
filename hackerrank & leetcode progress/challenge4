@@ -1,0 +1,16 @@
+4. SQL CHALLENGE: 
+Query a list of CITY and STATE from the STATION table. where LAT_N is the northern latitude and LONG_W is the western longitude.
+Query a list of CITY names from STATION for cities that have an even ID number. Print the results in any order, 
+but exclude duplicates from the answer.
+The STATION table is described as follows: *table given* 
+
+ANSWER: 
+SELECT CITY, STATE
+FROM STATION
+WHERE LAT_N > 0
+AND LONG_W >0
+
+SELECT DISTINCT CITY FROM STATION
+WHERE ID > 0
+AND ID % 2 = 0;
+
